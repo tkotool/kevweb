@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHIM'S CHIC ET PROPRE - Entretien Ménager</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo {
+      max-height: 120px;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto 15px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      transition: transform 0.3s ease;
+    }
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    header h1 {
+      margin: 15px 0 10px;
+      font-size: 2.5em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    header p {
+      font-style: italic;
+      margin: 0;
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+    nav {
+      background: #ecf0f1;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+      padding: 10px 20px;
+      border-radius: 25px;
+      position: relative;
+    }
+    nav a:hover {
+      color: #3498db;
+      background: rgba(52, 152, 219, 0.1);
+      transform: translateY(-2px);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #3498db;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    nav a:hover::after {
+      width: 80%;
+    }
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section h2 {
+      color: #2c3e50;
+      margin-bottom: 30px;
+      font-size: 2.2em;
+      position: relative;
+    }
+    section h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #3498db;
+      margin: 15px auto;
+      transition: width 0.3s ease;
+    }
+    section h2:hover::after {
+      width: 100px;
+    }
+    .services ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+    .services li {
+      margin: 15px 0;
+      font-size: 18px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-left: 4px solid #3498db;
+      cursor: pointer;
+    }
+    .services li:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      border-left: 4px solid #2c3e50;
+    }
+    .cta {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      padding: 60px 20px;
+      color: white;
+      text-align: center;
+    }
+    .cta h2 {
+      color: white;
+    }
+    .cta h2::after {
+      background: white;
+    }
+    .cta a {
+      display: inline-block;
+      margin: 15px;
+      padding: 18px 35px;
+      background: white;
+      color: #3498db;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta a:hover {
+      background: #f8f9fa;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      border-color: #3498db;
+    }
+    .cta a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    .cta a:hover::before {
+      left: 100%;
+    }
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 40px 15px;
+      }
+      .logo {
+        max-height: 80px;
+        margin-bottom: 10px;
+      }
+      header h1 {
+        font-size: 1.8em;
+      }
+      header p {
+        font-size: 1em;
+      }
+      nav {
+        padding: 10px;
+      }
+      nav a {
+        margin: 0 8px;
+        padding: 8px 15px;
+        font-size: 0.9em;
+        display: inline-block;
+        margin-bottom: 5px;
+      }
+      section {
+        padding: 40px 15px;
+      }
+      section h2 {
+        font-size: 1.8em;
+      }
+      .services ul {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .services li {
+        padding: 20px 15px;
+        font-size: 16px;
+      }
+      .cta a {
+        display: block;
+        margin: 10px auto;
+        padding: 15px 25px;
+        max-width: 250px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.5em;
+      }
+      nav a {
+        display: block;
+        margin: 5px auto;
+        width: 80%;
+      }
+      .cta a {
+        padding: 12px 20px;
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.jpg" alt="Logo CHIM'S CHIC ET PROPRE" class="logo">
+    <h1>CHIM'S CHIC ET PROPRE</h1>
+    <p>Votre propreté, notre priorité.</p>
+  </header>
+
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="services" class="services">
+    <h2>Nos services professionnels</h2>
+    <ul>
+      <li>🏠 Entretien ménager résidentiel - Nettoyage complet de toutes les pièces</li>
+      <li>🏢 Entretien commercial - Bureaux, commerces et espaces professionnels</li>
+      <li>🏗 Nettoyage après construction - Élimination des résidus de travaux</li>
+      <li>🪟 Lavage de vitres - Intérieur et extérieur, résultats impeccables</li>
+      <li>🧴 Désinfection complète - Protocoles sanitaires rigoureux</li>
+      <li>📅 Forfaits sur mesure - Réguliers, ponctuels ou saisonniers</li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <h2>Notre expertise</h2>
+    <p>CHIM'S CHIC ET PROPRE offre des services d'entretien ménager haut de gamme depuis plusieurs années. Notre équipe de professionnels qualifiés utilise des produits écologiques et des techniques modernes pour garantir des résultats impeccables. Que vous soyez particulier ou entreprise à Québec, nous adaptons nos services à vos besoins spécifiques avec fiabilité et ponctualité.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contactez-nous</h2>
+    <p><strong>Téléphone :</strong> <a href="tel:+14182629786">418-262-9786</a></p>
+    <p><strong>Email :</strong> <a href="mailto:chimskap@gmail.com">chimskap@gmail.com</a></p>
+    <p><strong>Facebook :</strong> <a href="https://www.facebook.com" target="_blank">chim's kap business</a></p>
+    <p><strong>Disponibilité :</strong> Lundi à Samedi</p>
+  </section>
+
+  <section class="cta">
+    <h2>Obtenez un devis gratuit</h2>
+    <a href="tel:+14182629786">📞 Appeler</a>
+    <a href="mailto:chimskap@gmail.com">📧 Email</a>
+    <a href="https://wa.me/14182629786" target="_blank">💬 WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CHIM'S CHIC ET PROPRE - Tous droits réservés</p>
+  </footer>
+</body>
+</html>
